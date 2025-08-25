@@ -1,0 +1,6 @@
+// Suspicious Process Creation (Event ID 4688)
+SecurityEvent
+| where EventID == 4688
+| where CommandLine has "powershell"
+| where CommandLine has "-encodedcommand"
+| project TimeGenerated, Account, NewProcessName, CommandLine

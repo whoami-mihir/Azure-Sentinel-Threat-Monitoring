@@ -1,0 +1,10 @@
+// Impossible Travel Detection
+SigninLogs
+| extend Location = tostring(parse_json(LocationDetails).countryOrRegion)
+| summarize min(TimeGenerated), max(TimeGenerated) by UserPrincipalName, Location
+| join kind=inner (
+    SigninLogs
+    | extend Location = tostring(parse_json(LocationDetails).countryOrRegion)
+) on UserPrincipalName
+| where Location1 != Location2
+| where datetime_diff('hour', min_TimeGenerated, max_TimeGenerated) < 4
