@@ -10,8 +10,6 @@ Deploy a Microsoft Azure Sentinel SIEM instance, ingest data sources, and create
   - **Azure Activity Logs**
   - **Windows Event Logs** (from simulated Azure VM using Microsoft Monitoring Agent/AMA)
 
-![Architecture](architecture/azure_sentinel_arch.png)
-
 ## ⚙️ Deployment
 Automated using ARM template **azuredeploy.json** to showcase Infrastructure-as-Code.
 
